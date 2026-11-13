@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chat</title>
+</head>
+<body>
+  <h1>Chat</h1>
+  <input data-testid="username-input" placeholder="Username" />
+  <button data-testid="join-btn" type="button">Join</button>
+  <br />
+  <input data-testid="message-input" placeholder="Message" />
+  <button data-testid="send-btn" type="button">Send</button>
+  <ul id="messages"></ul>
+  <script>
+    const messages = document.getElementById("messages");
+    document.querySelector('[data-testid="send-btn"]').addEventListener("click", () => {
+      const name = document.querySelector('[data-testid="username-input"]').value;
+      const text = document.querySelector('[data-testid="message-input"]').value;
+      const item = document.createElement("li");
+      item.textContent = name + ": " + text;
+      messages.appendChild(item);
+    });
+  </script>
+</body>
+</html>

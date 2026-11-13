@@ -1,0 +1,16 @@
+{
+  "name": "playwright_concepts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "codegen" : "npx playwright codegen https://naveenautomationlabs.com/opencart/index.php?route=account/register"},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.4"
+  }
+}
