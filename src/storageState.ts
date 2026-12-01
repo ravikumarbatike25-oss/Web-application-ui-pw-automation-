@@ -13,6 +13,6 @@ import { type Browser, chromium, type Page } from "playwright";
     await page.pause();
     //await page.waitForTimeout(5000);
     //Store the login credentials in a file
-    await page.context().storageState({path: 'autologin.json'});
+    await page.context().storageState({path: 'autologincred.json'});
     await browser.close();
   })();

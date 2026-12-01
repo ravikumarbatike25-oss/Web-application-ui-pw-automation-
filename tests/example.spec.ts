@@ -1,4 +1,4 @@
-import { test, expect, Page, Browser, chromium, firefox } from '@playwright/test';
+import { test, expect, Page, Browser, chromium, firefox, webkit } from '@playwright/test';
 
 test('has title', async ({ page }) => {
   await page.goto('https://playwright.dev/');
@@ -37,8 +37,8 @@ test('google test', async ({ browser }) => {
 //This is the way to open a browser and execute the code in the browser without using destructuring
 test('Open browser without destructuring', async ({ }) => {
     // Open browser
-    let browser: Browser = await chromium.launch({channel: 'msedge',headless: false});
-    //let browser: Browser= await firefox.launch({headless: false});
+    //let browser: Browser = await chromium.launch({channel: 'msedge',headless: false});
+    let browser: Browser= await webkit.launch({headless: false});
     // Create a new page
     let page: Page = await browser.newPage();
     // Enter the URL

@@ -1,7 +1,7 @@
 import { test } from '@playwright/test';
 
 
-test.use({storageState: 'autologin.json'});
+test.use({storageState: 'autologincred.json'});
 
 //we can use as below also instead of test.use({storageState: 'autologin.json'});
 // test('storage state account', async ({ browser }) => {
