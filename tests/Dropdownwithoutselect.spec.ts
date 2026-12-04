@@ -37,7 +37,7 @@ test('Select Auto suggested name', async({page})=>{
     
 });
 
-test('Select Auto suggestion from amozone', async({page})=>{
+test('Select Auto suggestion from amazone', async({page})=>{
     await page.goto('https://www.amazon.com/');
     await page.getByRole('searchbox',{name:'Search Amazon'}).fill('iphone');
     await page.locator('.s-suggestion span').filter({hasText: '15'}).first().click();

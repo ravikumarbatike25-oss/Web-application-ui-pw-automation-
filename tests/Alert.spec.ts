@@ -1,7 +1,7 @@
 import test from "@playwright/test"
 
 test('Alert handling', async ({page})=>{
-page.on('dialog', async (popup)=>{
+page.on('dialog', async (popup)=>{ //creating the listener for dialog 
     if(popup.type() === 'alert'){ //To handle the alert
         console.log(popup.message()); //To print the message of the alert
         await popup.accept();

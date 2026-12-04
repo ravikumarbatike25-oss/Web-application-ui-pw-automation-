@@ -1,4 +1,4 @@
-import test, { type Locator, type Page } from "@playwright/test";
+import test, {expect, type Locator, type Page } from "@playwright/test";
 
 test('Two windows handle', async ({browser})=> {
      
@@ -9,15 +9,33 @@ test('Two windows handle', async ({browser})=> {
    let [childpage] = await Promise.all([context.waitForEvent('page'), //lestener is created for page event 
         page.getByRole('link',{name:'About Us'}).click()])
 
-     await childpage.bringToFront(); //bringing the child page to front
-     console.log('child window title is',await childpage.title());
-     console.log('child window url is', childpage.url());
+     await childpage.bringToFront(); //bringing the child page to front to perform actions on it
+     await childpage.waitForLoadState(); //waiting for the child page to load
+     let title = await childpage.title();
+     let url = childpage.url();
+     console.log('child window title is :',title);
+     console.log('child window url is :', url);
      await childpage.close();
 
      await page.bringToFront();
      console.log('parent window title is',await page.title());
      console.log('parent window url is', page.url());
      await page.close();
+});
+
+//another way to handle two windows using waitForEvent
+
+test('Handle multiple windows', async ({ page }) => {
+    await page.goto('https://example.com');
+    const newPagePromise = page.context().waitForEvent('page');
+    await page.getByRole('button', {
+        name: 'Open Google'
+    }).click();
+    const newPage = await newPagePromise;
+    await newPage.waitForLoadState();
+    console.log(await newPage.title());
+    await expect(newPage).toHaveURL(/google/);
+
 });
 
 test('Multi windows handle', async ({browser})=> {
@@ -39,6 +57,7 @@ test('Multi windows handle', async ({browser})=> {
         let [childwindow] = await Promise.all([context.waitForEvent('page'), l2.click()])
         //Pushing the child window to the childwindowpages array
         //childwindowpages.push(childwindow);
+        await childwindow.waitForLoadState();
         await childwindow.bringToFront();
         console.log('child window title is',await childwindow.title());
         console.log('child window url is', childwindow.url());

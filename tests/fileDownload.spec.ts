@@ -6,7 +6,7 @@ test.setTimeout(60000);
 await page.goto('https://the-internet.herokuapp.com/download', {timeout: 60000});
 
 let [download] = await Promise.all([page.waitForEvent('download'),
-    page.getByRole('link', {name: 'Images.txt'}).click()])
+    page.getByRole('link', {name: 'puppy.png'}).click()])
 
  expect(await download.failure()).toBeNull(); // check if the download failed
  console.log('file name is ', download.suggestedFilename()); // print the file name

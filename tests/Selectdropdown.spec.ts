@@ -10,15 +10,14 @@ test('Select dropdown by label, value, index', async({page})=>{
     await page.waitForTimeout(3000);
     await page.getByRole('combobox',{name: 'Country'}).selectOption({index:2});//select the option by index
     await page.waitForTimeout(3000);
-    await page.getByRole('combobox',{name: 'Country'}).selectOption({index:20});//get the text of the selected option
+    await page.getByRole('combobox',{name: 'Country'}).selectOption([{index: 2}, {index:20}]);//get the text of the selected option
     let finalvalue= await page.getByRole('combobox',{name: 'Country'}).inputValue();
     console.log(finalvalue);
-    await page.waitForTimeout(3000);
 });
 
 test('multi select drop down value test', async ({ page }) => {
     await page.goto('https://selenium08.blogspot.com/2019/11/dropdown.html');
-    await page.locator('[name = "Month"]').selectOption(["January","May","November"]);
+    await page.locator('[name = "Month"]').selectOption(["January","lolli","November"]);
     //await page.pause();
   
   });

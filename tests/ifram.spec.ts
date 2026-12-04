@@ -18,7 +18,7 @@ test('Iframe element test', async ({ page }) => {
   console.log(title);
 });
 
-///frame . fram in sode the another frame
+///frame . fram in side the another frame
 test('frame test', async ({ page }) => {
     await page.goto('https://www.londonfreelance.org/courses/frames/index.html');
     let header = await page.frameLocator('[name="main"]').getByRole('heading', { level: 2 }).innerText();
@@ -27,7 +27,7 @@ test('frame test', async ({ page }) => {
     console.log(footer);
     //Interview question
     //to get the number of frames
-     let nofframs: Frame[] =page.frames();
+     let nofframs =page.frames();
      let len =nofframs.length;
      console.log(len);
      for (let fr of nofframs){
